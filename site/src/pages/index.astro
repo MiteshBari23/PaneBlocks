@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { blocks, gpuiKitVersion } from '../blocks';
+import { blocks, gpuiKitVersion, url } from '../blocks';
 ---
 
 <Base title="PaneBlocks: copy-paste blocks for Rust desktop apps">
@@ -13,7 +13,7 @@ import { blocks, gpuiKitVersion } from '../blocks';
     </p>
     <div class="actions">
       <a class="btn primary" href="#blocks">Browse blocks</a>
-      <a class="btn" href={`/blocks/${blocks[0].slug}`}>Try a live preview</a>
+      <a class="btn" href={url(`/blocks/${blocks[0].slug}`)}>Try a live preview</a>
     </div>
   </section>
 
@@ -23,10 +23,10 @@ import { blocks, gpuiKitVersion } from '../blocks';
       {
         blocks.map((b) => (
           <li class="card">
-            <a href={`/blocks/${b.slug}`}>
+            <a href={url(`/blocks/${b.slug}`)}>
               <picture>
-                <source srcset={`/shots/${b.slug}-dark.png`} media="(prefers-color-scheme: dark)" />
-                <img src={`/shots/${b.slug}-light.png`} alt={`${b.title} block`} width="900" height="640" loading="lazy" />
+                <source srcset={url(`/shots/${b.slug}-dark.png`)} media="(prefers-color-scheme: dark)" />
+                <img src={url(`/shots/${b.slug}-light.png`)} alt={`${b.title} block`} width="900" height="640" loading="lazy" />
               </picture>
               <h3>{b.title}</h3>
               <p class="muted">{b.summary}</p>

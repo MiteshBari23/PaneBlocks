@@ -1,7 +1,7 @@
 ---
 import { Code } from 'astro:components';
 import Base from '../../layouts/Base.astro';
-import { blocks, files, readme, gpuiKitVersion } from '../../blocks';
+import { blocks, files, readme, gpuiKitVersion, url } from '../../blocks';
 
 export function getStaticPaths() {
   return blocks.map((block) => ({ params: { slug: block.slug }, props: { block } }));
@@ -14,7 +14,7 @@ const docs = await readme(block.slug);
 
 <Base title={`${block.title} · PaneBlocks`} description={block.summary}>
   <div class="wrap">
-    <p class="crumbs muted"><a href="/#blocks">Blocks</a> / {block.title}</p>
+    <p class="crumbs muted"><a href={url('/#blocks')}>Blocks</a> / {block.title}</p>
     <h1>{block.title}</h1>
     <p class="muted lede">{block.summary}</p>
 
@@ -24,10 +24,10 @@ const docs = await readme(block.slug);
     </div>
 
     <section id="panel-preview" role="tabpanel" aria-labelledby="tab-preview">
-      <div class="frame" data-src={`/previews/${block.slug}/index.html`}>
+      <div class="frame" data-src={url(`/previews/${block.slug}/index.html`)}>
         <picture>
-          <source srcset={`/shots/${block.slug}-dark.png`} media="(prefers-color-scheme: dark)" />
-          <img src={`/shots/${block.slug}-light.png`} alt={`Screenshot of the ${block.title} block`} width="900" height="640" />
+          <source srcset={url(`/shots/${block.slug}-dark.png`)} media="(prefers-color-scheme: dark)" />
+          <img src={url(`/shots/${block.slug}-light.png`)} alt={`Screenshot of the ${block.title} block`} width="900" height="640" />
         </picture>
         <div class="run">
           <button class="btn primary" data-run>Run live preview</button>

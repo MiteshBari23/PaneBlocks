@@ -19,6 +19,9 @@ export const blocks = [
 
 export const gpuiKitVersion = '1.1.0';
 
+/** A site path with the deploy base in front, e.g. /PaneBlocks/shots/x.png on GitHub Pages. */
+export const url = (path: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + path;
+
 const sources = import.meta.glob('../../blocks/*/src/*.rs', { query: '?raw', import: 'default', eager: true });
 const readmes = import.meta.glob('../../blocks/*/README.md', { eager: true });
 

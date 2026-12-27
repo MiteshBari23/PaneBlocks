@@ -1,4 +1,6 @@
 ---
+import { url } from '../blocks';
+
 interface Props {
   title: string;
   description?: string;
@@ -19,9 +21,9 @@ const { title, description = 'Copy-paste blocks for Rust desktop apps built with
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap row">
-        <a href="/" class="brand"><span class="logo" aria-hidden="true"></span>PaneBlocks</a>
+        <a href={url('/')} class="brand"><span class="logo" aria-hidden="true"></span>PaneBlocks</a>
         <nav aria-label="Main">
-          <a href="/#blocks">Blocks</a>
+          <a href={url('/#blocks')}>Blocks</a>
           <a href="https://gpui-kit.com/">GPUI Kit</a>
         </nav>
       </div>
