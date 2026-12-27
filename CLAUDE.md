@@ -24,7 +24,7 @@ PaneBlocks is a working name.
 Run from the repo root:
 
 ```sh
-cargo run -p settings-window       # or -p command-palette
+cargo run -p settings-window       # or -p command-palette, -p file-explorer
 cargo test -p settings-window
 cargo clippy --workspace --all-targets
 cargo fmt --all
@@ -54,7 +54,7 @@ cd site && npm run dev               # or npm run build
 ## Roadmap
 
 1. Settings window: title bar, sidebar and settings page. Done, with a working WASM preview.
-2. File explorer, command palette (done, with WASM preview), taskbar/launcher.
+2. File explorer and command palette (done, with WASM previews), taskbar/launcher.
 3. Gallery website with live WebAssembly previews, code and a copy button.
    Built in `site/` (not deployed yet).
    Launch with three polished blocks to test demand.

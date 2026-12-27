@@ -24,6 +24,7 @@ upgrade on purpose and rerun every block's tests.
 | --- | --- | --- |
 | [Settings window](blocks/settings-window) | Works, 9 tests pass | Works (WebGPU, falls back to WebGL2) |
 | [Command palette](blocks/command-palette) | Works, 6 tests pass | Works (WebGPU, falls back to WebGL2) |
+| [File explorer](blocks/file-explorer) | Works, 10 tests pass | Works (WebGPU, falls back to WebGL2) |
 
 ## Requirements
 

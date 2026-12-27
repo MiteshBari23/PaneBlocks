@@ -1806,6 +1806,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "file-explorer"
+version = "0.1.0"
+dependencies = [
+ "gpui-kit",
+]
+
+[[package]]
+name = "file-explorer-web"
+version = "0.1.0"
+dependencies = [
+ "file-explorer",
+ "gpui-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "filedescriptor"
 version = "0.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"

@@ -10,6 +10,11 @@ export const blocks = [
     title: 'Command palette',
     summary: 'Ctrl+K search over files and commands, with shortcut hints and a theme switch.',
   },
+  {
+    slug: 'file-explorer',
+    title: 'File explorer',
+    summary: 'Folder tree, list and grid views, search, sorting, rename, delete and a context menu.',
+  },
 ];
 
 export const gpuiKitVersion = '1.1.0';

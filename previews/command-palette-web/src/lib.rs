@@ -17,7 +17,7 @@ pub fn run(asset_origin: String) {
     #[cfg(target_family = "wasm")]
     {
         use command_palette::CommandPaletteApp;
-        use gpui_kit::component::TitleBar;
+        use gpui_kit::component::{Theme, TitleBar};
         use gpui_kit::{AppContext as _, TaskExt as _};
         use std::borrow::Cow;
 
@@ -32,7 +32,14 @@ pub fn run(asset_origin: String) {
                 .expect("load font");
             gpui_kit::init(cx);
             command_palette::init(cx);
+            // Follow the browser's light or dark setting, as the site does.
+            Theme::change(cx.window_appearance(), None, cx);
             gpui_kit::open_window(TitleBar::window_options(), cx, |window, cx| {
+                window
+                    .observe_window_appearance(|window, cx| {
+                        Theme::sync_system_appearance(Some(window), cx)
+                    })
+                    .detach();
                 cx.new(|cx| CommandPaletteApp::new(window, cx))
             })
             .detach_and_log_err(cx);
