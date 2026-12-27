@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import { blocks, gpuiKitVersion } from '../blocks';
+---
+
+<Base title="PaneBlocks: copy-paste blocks for Rust desktop apps">
+  <section class="wrap hero">
+    <p class="eyebrow">For GPUI Kit {gpuiKitVersion}</p>
+    <h1>Finished app sections for Rust desktop apps.</h1>
+    <p class="lede muted">
+      Settings windows, command palettes and more, each in one Rust file. Copy it into your project, connect your own
+      data, and own the code. Light and dark themes and full keyboard support included.
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="#blocks">Browse blocks</a>
+      <a class="btn" href={`/blocks/${blocks[0].slug}`}>Try a live preview</a>
+    </div>
+  </section>
+
+  <section class="wrap" id="blocks" aria-labelledby="blocks-title">
+    <h2 id="blocks-title">Blocks</h2>
+    <ul class="grid">
+      {
+        blocks.map((b) => (
+          <li class="card">
+            <a href={`/blocks/${b.slug}`}>
+              <picture>
+                <source srcset={`/shots/${b.slug}-dark.png`} media="(prefers-color-scheme: dark)" />
+                <img src={`/shots/${b.slug}-light.png`} alt={`${b.title} block`} width="900" height="640" loading="lazy" />
+              </picture>
+              <h3>{b.title}</h3>
+              <p class="muted">{b.summary}</p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="wrap steps" aria-labelledby="how-title">
+    <h2 id="how-title">How it works</h2>
+    <ol>
+      <li><strong>Add GPUI Kit.</strong> <code>gpui-kit = "={gpuiKitVersion}"</code>, the version every block is tested with.</li>
+      <li><strong>Copy one file.</strong> Each block is a single <code>.rs</code> file with no shared internal crates.</li>
+      <li><strong>Connect your logic.</strong> Blocks use sample data and emit events where your own code goes.</li>
+    </ol>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-top: 88px; padding-bottom: 56px; }
+  .eyebrow { font-size: 13px; font-weight: 600; color: var(--accent); margin: 0 0 12px; }
+  h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.1; letter-spacing: -0.02em; margin: 0; max-width: 16ch; }
+  .lede { font-size: 18px; max-width: 58ch; margin: 20px 0 28px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  h2 { font-size: 22px; letter-spacing: -0.01em; margin: 56px 0 20px; }
+  .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+  .card a { display: block; text-decoration: none; border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 12px 16px; background: var(--card); transition: border-color 0.15s; }
+  .card a:hover { border-color: var(--muted); }
+  .card img { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid var(--border); }
+  .card h3 { margin: 14px 4px 4px; font-size: 16px; }
+  .card p { margin: 0 4px; font-size: 14px; }
+  .steps ol { padding-left: 20px; display: grid; gap: 10px; max-width: 70ch; }
+</style>

@@ -1,0 +1,13 @@
+{
+  "name": "paneblocks-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/copy-previews.mjs && astro dev",
+    "build": "node scripts/copy-previews.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.5.3"
+  }
+}

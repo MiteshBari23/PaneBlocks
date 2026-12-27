@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings window preview</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; }
+      body { font-family: system-ui, sans-serif; background: Canvas; color: CanvasText; color-scheme: light dark; }
+      body > canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+      #status { position: fixed; inset: 0; display: grid; place-items: center; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="status">Loading preview…</div>
+    <script type="module">
+      import init, { run } from './pkg/settings_window_web.js';
+      const status = document.getElementById('status');
+      try {
+        await init();
+        run(location.origin + location.pathname.replace(/\/[^/]*$/, ''));
+        status.remove();
+      } catch (error) {
+        status.textContent = 'The preview failed to load. See the browser console.';
+        throw error;
+      }
+    </script>
+  </body>
+</html>

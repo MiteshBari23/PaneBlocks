@@ -1,0 +1,23 @@
+/target
+/previews/*/www/pkg
+/previews/*/www/assets
+/site/node_modules
+/site/dist
+/site/.astro
+/site/public/previews
+
+# Tool caches unrelated to this project (Salesforce CLI)
+/.sf
+/.sfdx
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local env files and logs
+.env
+.env.*
+*.log

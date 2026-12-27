@@ -1,0 +1,93 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'Copy-paste blocks for Rust desktop apps built with GPUI Kit.' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap row">
+        <a href="/" class="brand"><span class="logo" aria-hidden="true"></span>PaneBlocks</a>
+        <nav aria-label="Main">
+          <a href="/#blocks">Blocks</a>
+          <a href="https://gpui-kit.com/">GPUI Kit</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="wrap site-footer">
+      <p>
+        Built on <a href="https://gpui-kit.com/">GPUI Kit</a>. Not affiliated with GPUI Kit or Zed. Icons by
+        <a href="https://lucide.dev/">Lucide</a>.
+      </p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #ffffff;
+    --fg: #0a0a0a;
+    --muted: #6b6b70;
+    --card: #fafafa;
+    --border: #e5e5e8;
+    --accent: #2f5bea;
+    --radius: 10px;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0b0c;
+      --fg: #f4f4f5;
+      --muted: #a1a1aa;
+      --card: #141416;
+      --border: #27272a;
+      --accent: #7b9cff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.6; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .muted { color: var(--muted); }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 16px; top: 16px; background: var(--bg); padding: 8px 12px; z-index: 10; }
+  .site-header { border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--bg); z-index: 5; }
+  .site-header .row { height: 56px; }
+  .brand { font-weight: 650; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  /* Original mark: two overlapping panes. */
+  .logo { width: 18px; height: 18px; border: 2px solid currentColor; border-radius: 4px; position: relative; }
+  .logo::after { content: ''; position: absolute; inset: 3px 3px 3px 7px; background: currentColor; border-radius: 1px; }
+  nav { display: flex; gap: 20px; font-size: 14px; }
+  nav a { text-decoration: none; color: var(--muted); }
+  nav a:hover { color: var(--fg); }
+  .site-footer { border-top: 1px solid var(--border); margin-top: 96px; padding-top: 24px; padding-bottom: 48px; font-size: 14px; color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--fg); font: inherit; font-size: 14px; font-weight: 550; text-decoration: none; cursor: pointer; }
+  .btn:hover { background: var(--card); }
+  .btn.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .btn.primary:hover { opacity: 0.9; }
+  code { font-family: ui-monospace, 'Cascadia Code', Menlo, monospace; font-size: 0.9em; }
+  :not(pre) > code { background: var(--card); border: 1px solid var(--border); border-radius: 5px; padding: 1px 5px; }
+  pre { border-radius: var(--radius); border: 1px solid var(--border); padding: 16px; overflow: auto; font-size: 13px; line-height: 1.55; }
+  /* Shiki dual themes: follow the system theme. */
+  @media (prefers-color-scheme: dark) {
+    .astro-code, .astro-code span { color: var(--shiki-dark) !important; background-color: var(--shiki-dark-bg) !important; }
+  }
+</style>

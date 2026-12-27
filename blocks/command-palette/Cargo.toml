@@ -1,0 +1,15 @@
+[package]
+name = "command-palette"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[features]
+# Lets a script drive the running window, as in the settings-window block.
+driver = ["gpui-kit/driver"]
+
+[dependencies]
+gpui-kit.workspace = true
+
+[dev-dependencies]
+gpui-kit = { workspace = true, features = ["test-support"] }

@@ -1,0 +1,17 @@
+[package]
+name = "settings-window-web"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# Browser preview of the settings-window block, for the website gallery.
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen = "=0.2.131"
+
+# Used only by the browser build.
+[target.'cfg(target_family = "wasm")'.dependencies]
+gpui-kit.workspace = true
+settings-window = { path = "../../blocks/settings-window" }
