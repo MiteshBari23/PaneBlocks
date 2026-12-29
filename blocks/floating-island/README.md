@@ -51,6 +51,25 @@ responds at once; your app does the real work.
 `start_sample_feed()` makes the sample activities move for the demo. Don't
 call it in your app.
 
+## Demo controls
+
+The demo and the live preview have one button per event. Each is a single
+call you can copy into your app ([`src/demo.rs`](src/demo.rs)):
+
+| Button | The call it makes |
+| --- | --- |
+| Timer 30 s | `island.show("tea", Activity::Timer { seconds_left: 30, running: true }, cx)` |
+| Music | `island.show("player", Activity::Music { title, artist, position: 0, length: 214, playing: true }, cx)` |
+| Download | `island.show("assets", Activity::Download { name, percent: 0 }, cx)` |
+| Incoming call | `island.alert("call-1", Alert::IncomingCall { name }, cx)` |
+| Message | `island.alert("msg-1", Alert::Message { from, text }, cx)` |
+| Charging | `island.alert("battery", Alert::Charging { percent: 80 }, cx)` |
+| Clear all | `island.clear(cx)` |
+
+In the demo, the timer counts down and the download fills because of
+`start_sample_feed()`. In your app, call `show` again with the new value
+each time it changes, and `remove` when it ends.
+
 ## Keyboard
 
 The island never takes focus by itself, so these work once it's been clicked.
@@ -88,8 +107,8 @@ cargo run -p floating-island
 cargo test -p floating-island
 ```
 
-The demo opens a small controls window. Each button stands in for an event
-from your app. Closing the controls window quits the demo.
+The demo opens a small controls window with the buttons above. Closing it
+quits the demo.
 
 The tests drive the real view headlessly: showing and hiding, opening and
 closing the card with the mouse and keyboard, the card buttons, switching

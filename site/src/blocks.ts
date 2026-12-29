@@ -15,6 +15,11 @@ export const blocks = [
     title: 'File explorer',
     summary: 'Folder tree, list and grid views, search, sorting, rename, delete and a context menu.',
   },
+  {
+    slug: 'floating-island',
+    title: 'Floating island',
+    summary: 'A pill at the top of the screen for timers, music, downloads and calls. Click it for controls.',
+  },
 ];
 
 export const gpuiKitVersion = '1.1.0';
@@ -25,13 +30,12 @@ export const url = (path: string) => import.meta.env.BASE_URL.replace(/\/$/, '')
 const sources = import.meta.glob('../../blocks/*/src/*.rs', { query: '?raw', import: 'default', eager: true });
 const readmes = import.meta.glob('../../blocks/*/README.md', { eager: true });
 
-/** The file people copy (`src/<name>.rs`) and the example that runs it (`src/main.rs`). */
+/** The file people copy (`src/<name>.rs`), the example that runs it (`src/main.rs`) and any demo controls. */
 export function files(slug: string) {
   const name = slug.replaceAll('-', '_');
-  return [
-    { path: `src/${name}.rs`, code: sources[`../../blocks/${slug}/src/${name}.rs`] as string },
-    { path: 'src/main.rs', code: sources[`../../blocks/${slug}/src/main.rs`] as string },
-  ];
+  return [`src/${name}.rs`, 'src/main.rs', 'src/demo.rs']
+    .map((path) => ({ path, code: sources[`../../blocks/${slug}/${path}`] as string | undefined }))
+    .filter((f): f is { path: string; code: string } => f.code !== undefined);
 }
 
 /** The block's README as HTML, without its title. */

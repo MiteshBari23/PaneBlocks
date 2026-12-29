@@ -1,16 +1,11 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-use floating_island::{Activity, Alert, FloatingIsland, IslandEvent};
-use gpui_kit::component::{
-    ActiveTheme as _, StyledExt as _, Theme,
-    button::{Button, ButtonVariants as _},
-    h_flex, v_flex,
-};
-use gpui_kit::prelude::FluentBuilder as _;
+use floating_island::demo::DemoControls;
+use floating_island::{FloatingIsland, IslandEvent};
+use gpui_kit::component::Theme;
 use gpui_kit::{
-    App, AppContext as _, Bounds, Context, Entity, IntoElement, ParentElement as _, Pixels, Render,
-    Styled as _, Task, TaskExt as _, Window, WindowBackgroundAppearance, WindowBounds,
-    WindowHandle, WindowKind, WindowOptions, div, point, px, size,
+    App, AppContext as _, Bounds, Pixels, Task, TaskExt as _, Window, WindowBackgroundAppearance,
+    WindowBounds, WindowHandle, WindowKind, WindowOptions, point, px, size,
 };
 
 /// Wide enough for the largest card and the bubble beside the pill.
@@ -29,7 +24,7 @@ fn main() {
                 };
                 // Demo controls in an ordinary window: they stand in for your app.
                 cx.update(|cx| {
-                    let bounds = WindowBounds::centered(None, size(px(380.), px(240.)), cx);
+                    let bounds = WindowBounds::centered(None, size(px(420.), px(340.)), cx);
                     let options = WindowOptions {
                         window_bounds: Some(bounds),
                         ..Default::default()
@@ -105,87 +100,6 @@ fn open_island_window(cx: &mut App) -> Task<gpui_kit::Result<WindowHandle<Floati
             .detach();
         island
     })
-}
-
-type Demo = fn(&mut FloatingIsland, &mut Context<FloatingIsland>);
-
-/// Each button is something your app would send to the island.
-const DEMOS: [(&str, Demo); 7] = [
-    ("Timer 30 s", |island, cx| {
-        let timer = Activity::Timer {
-            seconds_left: 30,
-            running: true,
-        };
-        island.show("tea", timer, cx)
-    }),
-    ("Music", |island, cx| {
-        let music = Activity::Music {
-            title: "Night Drive".into(),
-            artist: "Sample Artist".into(),
-            position: 0,
-            length: 214,
-            playing: true,
-        };
-        island.show("player", music, cx)
-    }),
-    ("Download", |island, cx| {
-        let download = Activity::Download {
-            name: "design-assets.zip".into(),
-            percent: 0,
-        };
-        island.show("assets", download, cx)
-    }),
-    ("Incoming call", |island, cx| {
-        let call = Alert::IncomingCall {
-            name: "Alex Kim".into(),
-        };
-        island.alert("call-1", call, cx)
-    }),
-    ("Message", |island, cx| {
-        let message = Alert::Message {
-            from: "Sam".into(),
-            text: "Lunch at one?".into(),
-        };
-        island.alert("msg-1", message, cx)
-    }),
-    ("Charging", |island, cx| {
-        island.alert("battery", Alert::Charging { percent: 80 }, cx)
-    }),
-    ("Clear all", |island, cx| island.clear(cx)),
-];
-
-struct DemoControls {
-    island: Entity<FloatingIsland>,
-}
-
-impl Render for DemoControls {
-    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
-        let theme = cx.theme();
-        v_flex()
-            .size_full()
-            .p_4()
-            .gap_3()
-            .bg(theme.background)
-            .child(div().font_semibold().child("Floating island demo"))
-            .child(
-                div()
-                    .text_sm()
-                    .text_color(theme.muted_foreground)
-                    .child("Each button is an event from your app. Click the island to open it."),
-            )
-            .child(
-                h_flex()
-                    .flex_wrap()
-                    .gap_2()
-                    .children(DEMOS.iter().enumerate().map(|(i, &(label, run))| {
-                        let island = self.island.clone();
-                        Button::new(i)
-                            .label(label)
-                            .when(label == "Clear all", |button| button.danger())
-                            .on_click(move |_, _, cx| island.update(cx, run))
-                    })),
-            )
-    }
 }
 
 /// Resizes the island window, or hides it. GPUI's own `window.resize` would
