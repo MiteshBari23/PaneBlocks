@@ -4601,6 +4601,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "notification-centre"
+version = "0.1.0"
+dependencies = [
+ "gpui-kit",
+]
+
+[[package]]
+name = "notification-centre-web"
+version = "0.1.0"
+dependencies = [
+ "gpui-kit",
+ "notification-centre",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "notify"
 version = "9.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"

@@ -36,7 +36,7 @@ jobs:
           cache-dependency-path: site/package-lock.json
       - name: Build previews
         run: |
-          for crate in settings-window-web command-palette-web file-explorer-web floating-island-web ai-chat-web; do
+          for crate in settings-window-web command-palette-web file-explorer-web floating-island-web ai-chat-web notification-centre-web; do
             bash scripts/build-web.sh "$crate"
           done
       - id: pages

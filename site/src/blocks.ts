@@ -25,6 +25,11 @@ export const blocks = [
     title: 'AI chat',
     summary: 'Streaming Markdown replies, code with Copy, stop, retry and edit, and past chats on the left.',
   },
+  {
+    slug: 'notification-centre',
+    title: 'Notification centre',
+    summary: 'A bell with an unread badge and a panel of notifications: read, snooze, dismiss, actions and Do Not Disturb.',
+  },
 ];
 
 export const gpuiKitVersion = '1.1.0';

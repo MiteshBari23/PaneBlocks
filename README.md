@@ -24,6 +24,7 @@ To try one first, clone this repo and run `cargo run -p file-explorer`.
 | [File explorer](blocks/file-explorer) | Folder tree, list and grid views, search, sorting, rename and an editable address bar. |
 | [Floating island](blocks/floating-island) | A pill at the top of the screen for timers, music, downloads and calls. |
 | [AI chat](blocks/ai-chat) | Streaming Markdown replies, code with Copy, stop, retry and edit, and past chats on the left. |
+| [Notification centre](blocks/notification-centre) | A bell with an unread badge and a panel of notifications: read, snooze, dismiss, actions and Do Not Disturb. |
 
 Every block supports light and dark themes and works fully from the keyboard,
 on Windows, macOS and Linux. Missing a block you need? [Open an issue](https://github.com/MiteshBari23/PaneBlocks/issues).
