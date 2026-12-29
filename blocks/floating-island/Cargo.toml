@@ -1,0 +1,20 @@
+[package]
+name = "floating-island"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[features]
+# Lets a script drive the demo controls window, as in the other blocks.
+driver = ["gpui-kit/driver"]
+
+[dependencies]
+gpui-kit.workspace = true
+
+# main.rs only: removes the window shadow, and resizes or hides the window without taking focus.
+[target.'cfg(target_os = "windows")'.dependencies]
+raw-window-handle = "0.6"
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_UI_WindowsAndMessaging"] }
+
+[dev-dependencies]
+gpui-kit = { workspace = true, features = ["test-support"] }

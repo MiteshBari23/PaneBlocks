@@ -1868,6 +1868,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8ce81f49ae8a0482e4c55ea62ebbd7e5a686af544c00b9d090bba3ff9be97b3d"
 
 [[package]]
+name = "floating-island"
+version = "0.1.0"
+dependencies = [
+ "gpui-kit",
+ "raw-window-handle",
+ "windows 0.62.2",
+]
+
+[[package]]
 name = "fluent-uri"
 version = "0.1.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"

@@ -24,7 +24,7 @@ PaneBlocks is a working name.
 Run from the repo root:
 
 ```sh
-cargo run -p settings-window       # or -p command-palette, -p file-explorer
+cargo run -p settings-window       # or -p command-palette, -p file-explorer, -p floating-island
 cargo test -p settings-window
 cargo clippy --workspace --all-targets
 cargo fmt --all
