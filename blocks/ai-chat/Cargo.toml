@@ -1,0 +1,16 @@
+[package]
+name = "ai-chat"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[features]
+# Lets a script drive the running window, as in the settings-window block.
+driver = ["gpui-kit/driver"]
+
+[dependencies]
+# syntect: colours code blocks in replies. Pure Rust, so it also works in the browser preview.
+gpui-kit = { workspace = true, features = ["syntect"] }
+
+[dev-dependencies]
+gpui-kit = { workspace = true, features = ["syntect", "test-support"] }

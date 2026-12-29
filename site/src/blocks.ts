@@ -20,6 +20,11 @@ export const blocks = [
     title: 'Floating island',
     summary: 'A pill at the top of the screen for timers, music, downloads and calls. Click it for controls.',
   },
+  {
+    slug: 'ai-chat',
+    title: 'AI chat',
+    summary: 'Streaming Markdown replies, code with Copy, stop, retry and edit, and past chats on the left.',
+  },
 ];
 
 export const gpuiKitVersion = '1.1.0';

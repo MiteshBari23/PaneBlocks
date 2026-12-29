@@ -31,7 +31,7 @@ const docs = await readme(block.slug);
         </picture>
         <div class="run">
           <button class="btn primary" data-run>Run live preview</button>
-          <p class="muted">Runs the real Rust code in your browser (WebAssembly, about 14 MB, 5 MB compressed).</p>
+          <p class="muted">Runs the real Rust code in your browser (WebAssembly, 12 to 18 MB, 4 to 7 MB compressed).</p>
         </div>
       </div>
       <p class="muted note">Click inside the preview, then use the keyboard as in the desktop app. Fonts and icons are close to, not identical to, the desktop.</p>
@@ -40,7 +40,7 @@ const docs = await readme(block.slug);
     <section id="panel-code" role="tabpanel" aria-labelledby="tab-code" hidden>
       <p class="muted">
         Add <code>gpui-kit = "={gpuiKitVersion}"</code> to your <code>Cargo.toml</code>, then copy the first file into your
-        project. The second shows how to open it. A third file, when shown, holds the demo buttons; you don't need it.
+        project. The second shows how to open it. A third file, when shown, holds demo code (buttons or a pretend model); you don't need it.
       </p>
       {
         sources.map((f) => (
