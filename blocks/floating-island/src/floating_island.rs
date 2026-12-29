@@ -165,7 +165,8 @@ impl FloatingIsland {
             last_size: (px(280.), px(36.), px(18.)),
             content_key: (IslandMode::Hidden, SharedString::default()),
             content_count: 0,
-            focus_handle: cx.focus_handle(),
+            // A Tab stop, so the keyboard can reach the island where it can take focus.
+            focus_handle: cx.focus_handle().tab_stop(true),
             _alert_timer: Task::ready(()),
             _hide_timer: Task::ready(()),
             _sample_feed: Task::ready(()),

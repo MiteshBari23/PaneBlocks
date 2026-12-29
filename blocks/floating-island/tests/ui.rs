@@ -296,3 +296,12 @@ async fn clicking_a_message_dismisses_it(cx: &mut TestAppContext) {
         [Harness::action("msg-1", IslandAction::Dismiss)]
     );
 }
+
+#[gpui_kit::test]
+async fn tab_reaches_the_island(cx: &mut TestAppContext) {
+    let app = Harness::open(cx).await;
+    app.update(cx, |island, cx| island.show("tea", timer(), cx));
+    app.press(cx, "tab");
+    app.press(cx, "enter");
+    assert_eq!(app.mode(cx), IslandMode::Expanded);
+}
