@@ -23,6 +23,7 @@ export const blocks = [
 ];
 
 export const gpuiKitVersion = '1.1.0';
+export const repo = 'https://github.com/MiteshBari23/PaneBlocks';
 
 /** A site path with the deploy base in front, e.g. /PaneBlocks/shots/x.png on GitHub Pages. */
 export const url = (path: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + path;
@@ -44,6 +45,6 @@ export async function readme(slug: string) {
   const html = await md.compiledContent();
   return html
     .replace(/<h1[^>]*>.*?<\/h1>/s, '')
-    // shortcut: README links point at files in the repo; send them to the Code tab until the repo is public.
-    .replace(/href="(?!https?:|#)[^"]*"/g, 'href="#code"');
+    // README links are relative to the block folder; point them at the file on GitHub.
+    .replace(/href="(?!https?:|#)([^"]*)"/g, `href="${repo}/blob/main/blocks/${slug}/$1"`);
 }

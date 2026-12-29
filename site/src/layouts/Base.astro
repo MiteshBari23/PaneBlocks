@@ -1,5 +1,5 @@
 ---
-import { url } from '../blocks';
+import { repo, url } from '../blocks';
 
 interface Props {
   title: string;
@@ -15,6 +15,11 @@ const { title, description = 'Copy-paste blocks for Rust desktop apps built with
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL(url('/shots/file-explorer-dark.png'), 'https://miteshbari23.github.io').href} />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>
   </head>
   <body>
@@ -25,6 +30,7 @@ const { title, description = 'Copy-paste blocks for Rust desktop apps built with
         <nav aria-label="Main">
           <a href={url('/#blocks')}>Blocks</a>
           <a href="https://gpui-kit.com/">GPUI Kit</a>
+          <a href={repo}>GitHub</a>
         </nav>
       </div>
     </header>
@@ -33,7 +39,8 @@ const { title, description = 'Copy-paste blocks for Rust desktop apps built with
     </main>
     <footer class="wrap site-footer">
       <p>
-        Built on <a href="https://gpui-kit.com/">GPUI Kit</a>. Not affiliated with GPUI Kit or Zed. Icons by
+        Free and open source under the <a href={`${repo}/blob/main/LICENSE`}>MIT licence</a>. Built on
+        <a href="https://gpui-kit.com/">GPUI Kit</a>. Not affiliated with GPUI Kit or Zed. Icons by
         <a href="https://lucide.dev/">Lucide</a>.
       </p>
     </footer>

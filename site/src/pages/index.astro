@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { blocks, gpuiKitVersion, url } from '../blocks';
+import { blocks, gpuiKitVersion, repo, url } from '../blocks';
 ---
 
 <Base title="PaneBlocks: copy-paste blocks for Rust desktop apps">
@@ -8,12 +8,13 @@ import { blocks, gpuiKitVersion, url } from '../blocks';
     <p class="eyebrow">For GPUI Kit {gpuiKitVersion}</p>
     <h1>Finished app sections for Rust desktop apps.</h1>
     <p class="lede muted">
-      Settings windows, command palettes and more, each in one Rust file. Copy it into your project, connect your own
+      Settings windows, command palettes, file explorers and more, each in one Rust file. Copy it into your project, connect your own
       data, and own the code. Light and dark themes and full keyboard support included.
     </p>
     <div class="actions">
       <a class="btn primary" href="#blocks">Browse blocks</a>
       <a class="btn" href={url(`/blocks/${blocks[0].slug}`)}>Try a live preview</a>
+      <a class="btn" href={repo}>View on GitHub</a>
     </div>
   </section>
 
@@ -43,6 +44,7 @@ import { blocks, gpuiKitVersion, url } from '../blocks';
       <li><strong>Add GPUI Kit.</strong> <code>gpui-kit = "={gpuiKitVersion}"</code>, the version every block is tested with.</li>
       <li><strong>Copy one file.</strong> Each block is a single <code>.rs</code> file with no shared internal crates.</li>
       <li><strong>Connect your logic.</strong> Blocks use sample data and emit events where your own code goes.</li>
+      <li><strong>Missing something?</strong> <a href={`${repo}/issues`}>Open an issue</a> with the block you need.</li>
     </ol>
   </section>
 </Base>

@@ -1,11 +1,33 @@
-# PaneBlocks (working name)
+# PaneBlocks
 
 Copy-paste blocks for Rust desktop apps built with [GPUI Kit](https://gpui-kit.com).
 A block is a complete section of an app, such as a settings window or a file
 explorer, in one Rust file you copy and own. Blocks show sample data; you
 connect your own logic.
 
-## Layout
+**[Browse the blocks and try them live in your browser](https://miteshbari23.github.io/PaneBlocks/)**
+
+## Use a block
+
+1. Add GPUI Kit to your app: `gpui-kit = "=1.1.0"`, the version every block is tested with.
+2. Copy the block file, for example [`blocks/file-explorer/src/file_explorer.rs`](blocks/file-explorer/src/file_explorer.rs), into your project.
+3. Replace the sample data and handle the events it emits. Each block's README says where.
+
+To try one first, clone this repo and run `cargo run -p file-explorer`.
+
+## Blocks
+
+| Block | What it is |
+| --- | --- |
+| [Settings window](blocks/settings-window) | Custom title bar, collapsible sidebar and four settings pages. |
+| [Command palette](blocks/command-palette) | Ctrl+K search over files and commands, with shortcut hints. |
+| [File explorer](blocks/file-explorer) | Folder tree, list and grid views, search, sorting, rename and an editable address bar. |
+| [Floating island](blocks/floating-island) | A pill at the top of the screen for timers, music, downloads and calls. |
+
+Every block supports light and dark themes and works fully from the keyboard,
+on Windows, macOS and Linux. Missing a block you need? [Open an issue](https://github.com/MiteshBari23/PaneBlocks/issues).
+
+## Working on this repo
 
 | Path | What |
 | --- | --- |
@@ -18,18 +40,15 @@ connect your own logic.
 GPUI Kit is pinned to `=1.1.0` in the root `Cargo.toml`: GPUI is pre-1.0, so
 upgrade on purpose and rerun every block's tests.
 
-## Blocks
-
-| Block | Desktop | Browser preview |
-| --- | --- | --- |
-| [Settings window](blocks/settings-window) | Works, 9 tests pass | Works (WebGPU, falls back to WebGL2) |
-| [Command palette](blocks/command-palette) | Works, 6 tests pass | Works (WebGPU, falls back to WebGL2) |
-| [File explorer](blocks/file-explorer) | Works, 10 tests pass | Works (WebGPU, falls back to WebGL2) |
-
-## Requirements
+### Requirements
 
 - Rust 1.100 or later, and `rustup target add wasm32-unknown-unknown` for previews.
 - Windows: GPUI Kit recommends the MSVC toolchain (Visual Studio Build Tools
   with "Desktop development with C++"). The GNU toolchain with MinGW-w64 also works.
 - Previews: `wasm-bindgen-cli` at the same version as `wasm-bindgen` in `Cargo.lock` (0.2.131).
 - Website: Node 22.23 or later (Astro 7).
+
+## Licence
+
+[MIT](LICENSE). Icons are from [Lucide](https://lucide.dev/) (ISC), shipped with GPUI Kit.
+Not affiliated with GPUI Kit or Zed.
